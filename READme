@@ -1,0 +1,22 @@
+his project aims to find the optimal hyperparameters for training a six layer fully connected neural network. The Neural network is built using the pytorch libray and the hyperparameters sampling is conducted using the optuna library.  The function of the scripts: sampling_6L_NN.py and main_6L_NN.py,  are as follows 
+
+	sampling_6L_NN.py 
+
+1) The fully connected six-layer Neural network object is created by the "END_neural_net" class. All hidden layers have equal number of neurones and non-linearity of the model is introduced using the RelU activation function.
+2) the model accepts as (NX2) feature tensor and predicts an (NX2) output tensor.
+
+3) the training data is standardized by normalization to ensure that the datapoints are on same scale and the final model parameters are a function of small-valued datapoints.
+
+4) The model is train with a batch size of 4 and the  Adam optimizer is used in searching for the global loss function.
+
+5) the "objective" function conducts the actual sampling. The hyperparamters sampled are "number of neurones", "learning_rate". 
+
+
+     main_6L_NN.py 
+
+
+1) This creates the sampler object and sampling is conducted using the Bayelsian search.
+
+2)A total of 100 trails are sampled, the first 30 trials being randomly chosen then followed by a Bayelsian search around the random trial that gave the best result.
+
+3) The prunning operation is also implemented in order to halt trails that will lead to poor results hence reducing computationak cost. 
